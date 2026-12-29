@@ -1,0 +1,33 @@
+name: Build STL files
+on:
+  push:
+    paths:
+      - 'src/**'
+      - 'stl/**'
+      - 'scripts/build.py'
+      - '.github/workflows/build.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install OpenSCAD
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends openscad
+      - name: Render and verify the three STL files
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python3 scripts/build.py --check
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: mx-fidget-keychain-stl
+          path: build/*.stl
+          if-no-files-found: error

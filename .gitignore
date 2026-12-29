@@ -1,0 +1,10 @@
+/build/
+__pycache__/
+*.gcode
+*.bgcode
+*.3mf
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
